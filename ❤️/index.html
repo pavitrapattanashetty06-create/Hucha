@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Handsome 💙</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg,#89f7fe,#66a6ff,#c2e9fb,#a1c4fd);
+    background-size:400% 400%;
+    animation:gradient 10s ease infinite;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.page{
+    display:none;
+    width:90%;
+    max-width:650px;
+    background:rgba(255,255,255,0.85);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(0,0,0,0.15);
+    backdrop-filter:blur(10px);
+}
+
+.active{
+    display:block;
+}
+
+h1{
+    color:#333;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    margin:15px 0;
+    color:#444;
+}
+
+input{
+    padding:12px;
+    width:220px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    padding:12px 22px;
+    margin:10px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.btn{
+    background:#4CAF50;
+    color:white;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.option{
+    background:white;
+}
+
+img{
+    width:250px;
+    height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    margin:15px 0;
+}
+
+.floating{
+    position:fixed;
+    font-size:30px;
+    animation:float 10s linear infinite;
+    opacity:0.7;
+    z-index:-1;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-150px);
+    }
+}
+
+#message,#final{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating Emojis -->
+<div class="floating" style="left:10%">💙</div>
+<div class="floating" style="left:25%;animation-delay:2s">🤭</div>
+<div class="floating" style="left:40%;animation-delay:4s">💙</div>
+<div class="floating" style="left:60%;animation-delay:1s">😌</div>
+<div class="floating" style="left:80%;animation-delay:3s">💙</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>🔒 A Special Surprise Awaits</h1>
+    <p>Enter the secret code 😌💙</p>
+
+    <input type="password" id="password" placeholder="Password">
+
+    <br><br>
+
+    <button class="btn" onclick="checkPassword()">
+        Open Surprise ✨
+    </button>
+
+    <p id="error"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Hii Handsome 💋</h1>
+
+    <p>
+        HUCHAAA😁😁
+        <br><br>
+     I made something just for you 💙
+    </p>
+
+    <button class="btn" onclick="nextPage(3)">
+        Continue ➜
+    </button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+    <h1>⚠️ Warning ⚠️</h1>
+
+    <img src="c:\Users\PAVITRA\Downloads\hucha.jpeg">
+
+    <p>
+        This person is excessively Handsome 😌💙
+        <br><br>
+        yappaaaa🥵😘
+    </p>
+
+    <button class="btn" onclick="nextPage(4)">
+        Next ➜
+    </button>
+
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+    <h1>🤔 What do you need right now?</h1>
+
+    <p>
+        Choose one thing that will make you feel better...
+    </p>
+
+    <button class="option moveBtn">🎵 Songs</button>
+    <button class="option moveBtn">🏸 Badminton</button>
+    <button class="option moveBtn">🍕 Food</button>
+    <button class="option moveBtn">😴 Sleep</button>
+    <button class="option moveBtn">🎮 Games</button>
+
+    <br>
+
+    <button class="btn" onclick="correct()">
+        💙 Meeee
+    </button>
+
+    <div id="message"></div>
+
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+
+    <h1>🎁 Final Surprise</h1>
+
+    <p>
+        Hey My Fav Person 💙
+        <br><br>
+        I know today wasn't easy.
+        <br><br>
+        But just remember I'm always here for you🤞
+        <br><br>
+        you're Amazing!😎
+        <br><br>
+        ummmmm I can't fix everything that's bothering u but I hope this website reminded u tht you're important,Special,cared and more loved and also not facing things alone❤️
+        <br><br>
+        Luv u😘
+        <br>
+        Take care, Handsome😍
+        <br><br>
+        And remember...
+    </p>
+
+    <h1>You're stuck with me 😌💙</h1>
+
+    <button class="btn" onclick="finalMessage()">
+        Smile Now 😁
+    </button>
+
+    <p id="final"></p>
+
+</div>
+
+<script>
+
+function checkPassword(){
+
+    let pass = document.getElementById("password").value;
+
+    if(pass === "7579"){
+        nextPage(2);
+    }
+    else{
+        document.getElementById("error").innerHTML =
+        "❌ Wrong Password";
+    }
+}
+
+function nextPage(page){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById("page"+page)
+    .classList.add("active");
+}
+
+function correct(){
+
+    document.getElementById("message").innerHTML = `
+    <br>
+    ✅ Correct Answer Detected!
+    <br><br>
+
+    According to our highly advanced research 🤓
+
+    <br><br>
+
+    The best solution for your bad mood is...
+
+    <br><br>
+
+    <h1>💙 MEEEE 💙</h1>
+
+    ✨ Always loving<br>
+    ✨ Unlimited support<br>
+    ✨ Occasional stupidity<br>
+    ✨ One annoying best friend
+
+    <br><br>
+
+    <button class="btn" onclick="nextPage(5)">
+    Claim Reward 🎁
+    </button>
+    `;
+}
+
+function finalMessage(){
+
+    document.getElementById("final").innerHTML =
+    "🎉 Mission Successful! <br><br> Handsome Human Recovered 💙✨";
+}
+
+/* RUNNING BUTTONS 😂 */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    const buttons = document.querySelectorAll(".moveBtn");
+
+    buttons.forEach(btn=>{
+
+        btn.addEventListener("mouseover",()=>{
+
+            let x = Math.random() * (window.innerWidth - 150);
+            let y = Math.random() * (window.innerHeight - 100);
+
+            btn.style.position = "absolute";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
